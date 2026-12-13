@@ -1,18 +1,18 @@
 #
 # Conditional build:
 %bcond_with	tests		# build with tests
-%define		kdeappsver	26.08.3
+%define		kdeappsver	26.12.0
 %define		kframever	5.94.0
 %define		qtver		5.15.2
 %define		kaname		kldap
 Summary:	LDAP access API for KDE
 Name:		ka6-%{kaname}
-Version:	26.08.3
+Version:	26.12.0
 Release:	1
 License:	GPL v2+/LGPL v2.1+
 Group:		X11/Libraries
 Source0:	https://download.kde.org/stable/release-service/%{kdeappsver}/src/%{kaname}-%{version}.tar.xz
-# Source0-md5:	a433b1b23d49de9cd935fca2b8b3e680
+# Source0-md5:	1e42aa0c0e2b12fabf87f85adc557e3f
 URL:		http://www.kde.org/
 BuildRequires:	Qt6Core-devel >= %{qtver}
 BuildRequires:	Qt6Gui-devel >= 5.11.1
@@ -90,10 +90,10 @@ rm -rf $RPM_BUILD_ROOT
 
 %files -f %{kaname}_qt.lang
 %defattr(644,root,root,755)
-%{_libdir}/libKPim6LdapCore.so.*.*
-%ghost %{_libdir}/libKPim6LdapCore.so.6
-%{_libdir}/libKPim6LdapWidgets.so.*.*
-%ghost %{_libdir}/libKPim6LdapWidgets.so.6
+%{_libdir}/libKPim6LdapCore.so.*.*.*
+%ghost %{_libdir}/libKPim6LdapCore.so.6.9
+%{_libdir}/libKPim6LdapWidgets.so.*.*.*
+%ghost %{_libdir}/libKPim6LdapWidgets.so.6.9
 %{_libdir}/qt6/plugins/kf6/kio/ldap.so
 %{_datadir}/qlogging-categories6/kldap.categories
 %{_datadir}/qlogging-categories6/kldap.renamecategories
